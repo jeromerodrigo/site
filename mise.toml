@@ -1,0 +1,79 @@
+# Toolchain pins and test tasks for this Hugo site.
+# Install mise (https://mise.jdx.dev), then: mise run test
+
+[tools]
+# Must match HUGO_VERSION in netlify.toml; test:toolchain enforces it.
+"hugo-extended" = "0.172.0"
+# Needed for the Playwright MCP server (npx) in opencode.json.
+node = "24"
+
+[tasks.build]
+description = "Production build into public/"
+run = "hugo --gc --minify"
+
+[tasks.serve]
+description = "Local dev server on http://localhost:1313"
+run = "hugo server"
+
+[tasks.test]
+description = "Build strictly, then check the toolchain, rendered output, and the Bootstrap SRI hash"
+run = [
+  { task = "test:toolchain" },
+  { task = "test:build" },
+  { task = "test:output" },
+  { task = "test:sri" },
+]
+
+[tasks."test:toolchain"]
+description = "netlify.toml pins one Hugo version, the toolchain matches it, and it is the extended build"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+pinned="$(grep -o 'HUGO_VERSION = "[^"]*"' netlify.toml | sed -E 's/.*"([^"]+)".*/\1/' | sort -u)"
+[ "$(printf '%s\n' "$pinned" | wc -l)" -eq 1 ] || { echo "netlify.toml declares multiple HUGO_VERSION values: $pinned"; exit 1; }
+local="$(hugo version | sed -E 's/^hugo v([0-9]+\.[0-9]+\.[0-9]+).*/\1/')"
+[ "$local" = "$pinned" ] || { echo "local Hugo is $local but netlify.toml pins $pinned"; echo "fix: mise install (or: go install -tags extended github.com/gohugoio/hugo@v$pinned)"; exit 1; }
+hugo env | grep -q libwebp || { echo "Hugo is not the extended build (no libwebp)"; exit 1; }
+echo "Hugo $local (extended) matches netlify.toml"
+'''
+
+[tasks."test:build"]
+description = "Strict production build into public/ (fails on any warning)"
+run = "hugo --gc --minify --cleanDestinationDir --panicOnWarning"
+
+[tasks."test:output"]
+description = "Check the rendered pages, lang attribute, and that no template syntax leaked"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+out=public
+for f in index.html about/index.html blog/index.html tags/index.html sitemap.xml index.xml; do
+  [ -f "$out/$f" ] || { echo "missing $out/$f"; exit 1; }
+done
+find "$out/blog" -mindepth 2 -name index.html | grep -q . || { echo "no blog posts rendered"; exit 1; }
+locale="$(sed -nE 's/^locale *= *"([^"]+)".*/\1/p' config.toml | head -1)"
+[ -n "$locale" ] || { echo "no top-level locale in config.toml"; exit 1; }
+missing="$(grep -rLE "<html lang=\"?${locale}\"?" "$out" --include='*.html' || true)"
+[ -z "$missing" ] || { echo "wrong or missing lang attribute in:"; echo "$missing"; exit 1; }
+while IFS= read -r f; do
+  hits="$(perl -0777 -pe 's{<pre\b.*?</pre>}{}gs' "$f" | grep -oE '\{\{ *((\.|hugo|site|partial|template|block|if|range|with|end|\$)[^}]*)\}\}' || true)"
+  [ -z "$hits" ] || { echo "unrendered template syntax in $f:"; echo "$hits"; exit 1; }
+done < <(find "$out" -name '*.html')
+echo "output looks sane"
+'''
+
+[tasks."test:sri"]
+description = "Check the Bootstrap CDN integrity hash matches the file jsDelivr serves"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+line="$(grep -o 'href="https://cdn.jsdelivr.net/npm/bootstrap@[^"]*"[^>]*integrity="[^"]*"' layouts/_partials/head.html || true)"
+[ -n "$line" ] || { echo "no Bootstrap <link> with integrity in layouts/_partials/head.html"; exit 1; }
+url="$(printf '%s' "$line" | sed -E 's/.*href="([^"]+)".*/\1/')"
+declared="$(printf '%s' "$line" | sed -E 's/.*integrity="([^"]+)".*/\1/')"
+tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT
+curl -fsSL -o "$tmp" "$url" || { echo "could not fetch $url (this check needs network access)"; exit 1; }
+computed="sha384-$(openssl dgst -sha384 -binary "$tmp" | openssl base64 -A)"
+[ "$declared" = "$computed" ] || { echo "SRI mismatch for $url"; echo "  declared $declared"; echo "  computed $computed"; exit 1; }
+echo "SRI matches $url"
+'''
