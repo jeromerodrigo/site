@@ -13,7 +13,7 @@ enjoy picking up new tech along the way. \
 """\
 I've held various roles such as **Scrum Master** & **Software Developer**. \
 I believe in servant leadership and trust smart people to do great work. \
-Currently I'm focusing on the technical side of things as a Software Engineer at [ServiceRocket](https://servicerocket.com).
+Currently I'm focusing on the technical side of things as a Software Engineer at [ServiceRocket](https://www.servicerocket.com/).
 """
 ]
 
@@ -33,7 +33,7 @@ vid = ""
 name = "[Design] OptiTask 2"
 period = "Nov 2020"
 description = """
-Yet another [Pomodoro timer](http://pomodorotechnique.com/) app with a greater \
+Yet another [Pomodoro timer](https://www.pomodorotechnique.com/) app with a greater \
 focus on mobile centric design.
 """
 link = "https://www.figma.com/file/ZIIIWCTv5792cs9ii1q82z/OptiTask?node-id=0%3A1"
@@ -71,7 +71,7 @@ vid = "journey-to-helios-1.webm"
 name = "OptiTask"
 period = "May 2012 – Aug 2012"
 description = """\
-A simple [Pomodoro timer](http://pomodorotechnique.com/), to optimise the usage of your time. \
+A simple [Pomodoro timer](https://www.pomodorotechnique.com/), to optimise the usage of your time. \
 Worked on it during college semester break for about 3-4 weeks for the first release. \
 This mini-project helped me become more accustomed to best practices, software design and as a good way to spend free time. \
 Code is open sourced and available on [GitHub](https://github.com/jeromerodrigo/OptiTask). \
@@ -99,15 +99,21 @@ items = [ "Amazon Web Services", "Atlassian", "Salesforce", "Linux", "Miro" ]
 
 [[companies]]
 name = "Inscale Asia Sdn. Bhd."
-img = "/images/inscale-logo.svg"
+img = "/logos/inscale-logo.svg"
+width = 135
+height = 20
 
 [[companies]]
 name = "SEB Pension"
-img = "/images/seb.svg"
+img = "/logos/seb.svg"
+width = 800
+height = 800
 
 [[companies]]
 name = "Danske Bank"
-img = "/images/danske-bank-logo.svg"
+img = "/logos/danske-bank-logo.svg"
+width = 180
+height = 27
 
 [[companies]]
 name = "ServiceRocket"
@@ -138,7 +144,7 @@ img = "images/mcsd-app-builder.png"
 name = "ICAgile Certified Professional"
 issuer = "ICAgile"
 date = "May 2014"
-link = "https://www.icagile.com/Certification/Verify-Credentials/ctl/UserDetails/mid/697/uid/a8381c01-85ce-4ea2-83b6-80df1818033d"
+link = "https://www.icagile.com/credentials/a8381c01-85ce-4ea2-83b6-80df1818033d"
 img = "images/icagile.jpg"
 
 [[certifications]]
@@ -159,7 +165,7 @@ img = "images/oracle-logo.png"
 name = "Miro Hall of Fame 2024: App Developer of the Year"
 givenby = "Miro"
 date = "8 Oct 2024"
-link = "https://www.youtube.com/live/om68LPw0nrg?si=iIzy150TN8Iuu16W&t=20437"
+link = "https://www.youtube.com/live/om68LPw0nrg?si=Wkax9TW4sllBfx51&t=18574"
 image = "images/miro-appdev-2024.jpg"
 
 [[socials]]
@@ -174,5 +180,5 @@ img = "images/github.png"
 
 [[socials]]
 name = "HackerRank"
-link = "https://www.hackerrank.com/jeromerodrigo"
+link = "https://www.hackerrank.com/profile/jeromerodrigo"
 img = "images/hackerrank-logo.png"

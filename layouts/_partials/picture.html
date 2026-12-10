@@ -20,6 +20,9 @@
     class="{{ $class }}"
     src="{{ $fallback.RelPermalink }}" 
     alt="{{ $alt }}"
-    loading="lazy"
+    width="{{ $fallback.Width }}"
+    height="{{ $fallback.Height }}"
+    loading="eager"
+    fetchpriority="high"
     decoding="async">
 </picture>

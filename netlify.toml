@@ -50,3 +50,26 @@ status = 301
 from = "/blog/*"
 to = "/"
 status = 301
+
+# Hugo writes content-hashed filenames for processed images, so those can be
+# cached forever. Everything else here is unversioned; keep its lifetime short
+# so edits show up. Netlify merges matching rules, so the paths must not overlap.
+[[headers]]
+    for = "/images/*"
+    [headers.values]
+        Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+    for = "/logos/*"
+    [headers.values]
+        Cache-Control = "public, max-age=86400"
+
+[[headers]]
+    for = "/css/*"
+    [headers.values]
+        Cache-Control = "public, max-age=86400"
+
+[[headers]]
+    for = "/video/*"
+    [headers.values]
+        Cache-Control = "public, max-age=86400"

@@ -1,5 +1,38 @@
 {{ define "main" }}
 
+{{/* Structured data for search engines. Keep in sync with data/about.toml. */}}
+{{ $profile := resources.Get "/images/profile.jpg" }}
+{{ $profileImg := $profile.Resize "1000x webp q75" }}
+{{ $sameAs := slice }}
+{{ range hugo.Data.about.socials }}{{ $sameAs = $sameAs | append (index .link) }}{{ end }}
+{{ $knowsAbout := slice }}
+{{ range hugo.Data.about.tech }}{{ range index .items }}{{ $knowsAbout = $knowsAbout | append . }}{{ end }}{{ end }}
+{{ $awards := slice }}
+{{ range hugo.Data.about.awards }}{{ $awards = $awards | append (index .name) }}{{ end }}
+{{ $credentials := slice }}
+{{ range hugo.Data.about.certifications }}
+    {{ $credential := dict
+        "@type" "EducationalOccupationalCredential"
+        "name" (index .name)
+        "credentialCategory" "certification"
+        "recognizedBy" (dict "@type" "Organization" "name" (index .issuer)) }}
+    {{ with index .link }}{{ $credential = merge $credential (dict "url" .) }}{{ end }}
+    {{ $credentials = $credentials | append $credential }}
+{{ end }}
+{{ $person := dict
+    "@context" "https://schema.org"
+    "@type" "Person"
+    "name" "Jerome Rodrigo"
+    "jobTitle" hugo.Data.about.jumboSubtitle
+    "description" .Site.Params.Description
+    "url" .Permalink
+    "image" $profileImg.Permalink
+    "sameAs" $sameAs
+    "knowsAbout" $knowsAbout
+    "award" $awards
+    "hasCredential" $credentials }}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+
 {{ partialCached "gap.html" . }}
 
 <section id="home-jumbotron" class="row align-items-center">
@@ -39,10 +72,20 @@
             </div>
             {{ range hugo.Data.about.companies }}
                 {{ $image := resources.Get .img }}
+                {{ $src := $image }}
+                {{ $width := index . "width" }}
+                {{ $height := index . "height" }}
+                {{ if reflect.IsImageResourceProcessable $image }}
+                    {{ $src = $image.Resize "320x webp q75" }}
+                    {{ $width = $src.Width }}
+                    {{ $height = $src.Height }}
+                {{ end }}
                 <div class="col p-3 company">
                     <img 
-                        src={{ $image.RelPermalink }} 
+                        src="{{ $src.RelPermalink }}" 
                         alt="{{ index .name }}" 
+                        width="{{ $width }}"
+                        height="{{ $height }}"
                         loading="lazy"
                         decoding="async"
                     />
@@ -87,6 +130,8 @@
                         src="{{ $image_sm.RelPermalink }}" 
                         class="card-img-top" 
                         alt="Project image"
+                        width="{{ $image_sm.Width }}"
+                        height="{{ $image_sm.Height }}"
                         loading="lazy"
                         decoding="async"
                     >
@@ -96,7 +141,18 @@
                 {{ if ne $video "" }}
                 {{ $url := print "video/" $video }}
                 {{ $videoUrl := $url | relURL }}
-                <video autoplay muted loop>
+                <video 
+                    class="card-img-top"
+                    autoplay 
+                    muted 
+                    loop 
+                    playsinline 
+                    width="640" 
+                    height="480"
+                    aria-label="Gameplay clip of {{ index .name }}"
+                    {{ with resources.Get (printf "images/%s-poster.jpg" (strings.TrimSuffix ".webm" $video)) -}}
+                        {{ $poster := .Resize "480x webp q65" }}poster="{{ $poster.RelPermalink }}"
+                    {{- end }}>
                     <source src="{{ $videoUrl }}" type="video/webm">
                     Your browser does not support the video tag.
                 </video>
@@ -135,6 +191,8 @@
                         <img 
                             src="{{ $image_sm.RelPermalink }}" 
                             alt="{{ index .name }}"
+                            width="{{ $image_sm.Width }}"
+                            height="{{ $image_sm.Height }}"
                             loading="lazy"
                             decoding="async"
                         >
@@ -176,6 +234,8 @@
                 src="{{ $image_md.RelPermalink }}"
                 class="img-fluid rounded-start"
                 alt="Award image"
+                width="{{ $image_md.Width }}"
+                height="{{ $image_md.Height }}"
                 loading="lazy"
                 decoding="async"
             />
@@ -212,6 +272,8 @@
                 class="m-1 badge-icon" 
                 src="{{ $logo_sm.RelPermalink }}" 
                 alt="{{ index .name }}" 
+                width="{{ $logo_sm.Width }}"
+                height="{{ $logo_sm.Height }}"
                 loading="lazy"
                 decoding="async"
             />
