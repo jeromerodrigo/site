@@ -18,6 +18,19 @@ Currently I'm focusing on the technical side of things as a Senior Software Engi
 ]
 
 [[projects]]
+name = "Lejar"
+period = "Mar 2026 – Present"
+description = """\
+A double-entry accounting app for tracking personal finances, built as an installable \
+[PWA](https://web.dev/learn/pwa/) so it feels native on a phone. It has a flexible reporting \
+engine with dashboards and budgets, GnuCash and PDF statement import, passkey sign-in, and \
+push notifications for scheduled transactions. \
+"""
+link = ""
+img = "lejar.png"
+vid = ""
+
+[[projects]]
 name = "Salesforce for Miro"
 period = "2024 - 2025"
 description = """
