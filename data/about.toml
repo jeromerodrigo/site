@@ -1,6 +1,6 @@
 jumboGreeting = "Hi there! 👋"
 jumboTitle = "I'm Jerome."
-jumboSubtitle = "Full Stack Software Developer"
+jumboSubtitle = "Senior Software Engineer"
 
 descriptionHeading = "I specialise in building web apps."
 
@@ -13,7 +13,7 @@ enjoy picking up new tech along the way. \
 """\
 I've held various roles such as **Scrum Master** & **Software Developer**. \
 I believe in servant leadership and trust smart people to do great work. \
-Currently I'm focusing on the technical side of things as a Software Engineer at [ServiceRocket](https://www.servicerocket.com/).
+Currently I'm focusing on the technical side of things as a Senior Software Engineer at [SEEK](https://www.seek.com.au/).
 """
 ]
 
@@ -118,6 +118,12 @@ height = 27
 [[companies]]
 name = "ServiceRocket"
 img = "/images/servicerocket.jpg"
+
+[[companies]]
+name = "SEEK"
+img = "/logos/seek-logo.svg"
+width = 159
+height = 63
 
 [[certifications]]
 name = "AWS Certified Solutions Architect - Associate"

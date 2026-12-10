@@ -1,6 +1,6 @@
 baseURL = "https://www.jeromerodrigo.com/"
 locale = "en"
-title = "Jerome Rodrigo · Full Stack Software Developer"
+title = "Jerome Rodrigo · Senior Software Engineer"
 
 # The blog is unpublished: the files stay in content/blog/ but are excluded
 # from the build, and the tag taxonomy and RSS feed are switched off.
@@ -12,7 +12,7 @@ disableKinds = ["taxonomy", "term"]
     home = ["HTML"]
 
 [params]
-    description = "Jerome Rodrigo, Full Stack Software Developer at ServiceRocket. Builds web apps with Java, C#, TypeScript and AWS. AWS Certified Solutions Architect."
+    description = "Jerome Rodrigo, Senior Software Engineer. Builds web apps with Java, C#, TypeScript and AWS. AWS Certified Solutions Architect."
     dateFormat = "Jan 2, 2006"
 
     nameLower = "jeromerodrigo"
