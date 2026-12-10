@@ -3,7 +3,7 @@
 [![Netlify Status](https://api.netlify.com/api/v1/badges/8dd06d08-6e69-48c3-a367-7c310c94aebd/deploy-status)](https://app.netlify.com/sites/jeromerodrigo/deploys)
 ![GitHub](https://img.shields.io/github/license/jeromerodrigo/site)
 
-Personal site & blog. Built using the [Hugo](https://gohugo.io/) static site generator.
+Personal profile site of Jerome Rodrigo. Built using the [Hugo](https://gohugo.io/) static site generator.
 
 ## Prerequisites
 

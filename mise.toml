@@ -42,15 +42,18 @@ description = "Strict production build into public/ (fails on any warning)"
 run = "hugo --gc --minify --cleanDestinationDir --panicOnWarning"
 
 [tasks."test:output"]
-description = "Check the rendered pages, lang attribute, and that no template syntax leaked"
+description = "Check the rendered pages, lang attribute, absent blog, and that no template syntax leaked"
 run = '''
 #!/usr/bin/env bash
 set -euo pipefail
 out=public
-for f in index.html about/index.html blog/index.html tags/index.html sitemap.xml index.xml; do
+for f in index.html sitemap.xml; do
   [ -f "$out/$f" ] || { echo "missing $out/$f"; exit 1; }
 done
-find "$out/blog" -mindepth 2 -name index.html | grep -q . || { echo "no blog posts rendered"; exit 1; }
+# The profile is the index page; the blog is unpublished and /about/ is a Netlify redirect.
+for d in about blog tags; do
+  [ ! -e "$out/$d" ] || { echo "$out/$d should not be rendered"; exit 1; }
+done
 locale="$(sed -nE 's/^locale *= *"([^"]+)".*/\1/p' config.toml | head -1)"
 [ -n "$locale" ] || { echo "no top-level locale in config.toml"; exit 1; }
 missing="$(grep -rLE "<html lang=\"?${locale}\"?" "$out" --include='*.html' || true)"

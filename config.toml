@@ -2,27 +2,17 @@ baseURL = "https://jeromerodrigo.com/"
 locale = "en"
 title = "Jerome Rodrigo · Full Stack Software Developer"
 
-[menu]
-    [[menu.main]]
-        name = "Home"
-        pre = "home"
-        url = "/"
-        weight = 1
+# The blog is unpublished: the files stay in content/blog/ but are excluded
+# from the build, and the tag taxonomy and RSS feed are switched off.
+# To restore it, remove ignoreFiles, disableKinds and [outputs] below.
+ignoreFiles = ["content/blog/"]
+disableKinds = ["taxonomy", "term"]
 
-    [[menu.main]]
-        name = "About"
-        pre = "about"
-        url = "/about/"
-        weight = 2
-
-    [[menu.main]]
-        name = "Blog"
-        pre = "edit"
-        url = "/blog/"
-        weight = 3
+[outputs]
+    home = ["HTML"]
 
 [params]
-    description = "Personal site & blog of jeromerodrigo."
+    description = "Jerome Rodrigo, Full Stack Software Developer."
     dateFormat = "Jan 2, 2006"
 
     nameLower = "jeromerodrigo"

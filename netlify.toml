@@ -28,3 +28,25 @@ HUGO_VERSION = "0.172.0"
 
 [context.next.environment]
 HUGO_ENABLEGITINFO = "true"
+
+# The profile page moved from /about/ to the site root; keep inbound links working.
+[[redirects]]
+from = "/about"
+to = "/"
+status = 301
+
+[[redirects]]
+from = "/about/*"
+to = "/"
+status = 301
+
+# The blog is unpublished; send old post links to the profile page.
+[[redirects]]
+from = "/blog"
+to = "/"
+status = 301
+
+[[redirects]]
+from = "/blog/*"
+to = "/"
+status = 301
