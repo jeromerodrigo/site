@@ -2,6 +2,11 @@
 publish = "public"
 command = "hugo --gc --minify"
 
+# Agent Runners need Node 22+; the Hugo build itself does not use Node.
+# Keep in sync with the node pin in mise.toml.
+[build.environment]
+NODE_VERSION = "24"
+
 [context.production.environment]
 HUGO_VERSION = "0.172.0"
 HUGO_ENV = "production"
