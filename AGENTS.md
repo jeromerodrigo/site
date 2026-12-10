@@ -39,8 +39,8 @@ Run `mise run test` before reporting a change as done.
 - Content files must be `.md`; Hugo's security policy blocks `.html` content files.
 - The blog is unpublished, not deleted: `ignoreFiles`, `disableKinds` and `[outputs]` in `config.toml` keep `content/blog/` out of the build, drop the tag taxonomy and switch off RSS, while `netlify.toml` 301s `/about/*` and `/blog/*` to `/`. These must be **root-level** config keys (above the first `[table]`); nested under `[params]` they are silently ignored. Restoring the blog means removing all three settings and the two redirects.
 - The profile page must not have a `content/_index.md` with a title-less front matter: home `.Title` then renders empty and `<title>` breaks. The meta description comes from `params.description`.
-- Bootstrap CSS loads from jsDelivr, pinned by version **and** SRI hash in `_partials/head.html`. Bump both together; recompute with:
-  `curl -sSL <css-url> | openssl dgst -sha384 -binary | openssl base64 -A` (prefix `sha384-`). `mise run test:sri` enforces the match.
+- Bootstrap CSS loads from jsDelivr, pinned by version **and** SRI hash in `_partials/head.html`. Bootstrap Icons is pinned the same way, but its URL and hash live in `config.toml` `[params]` (`iconsCss` / `iconsCssSri`) because the stylesheet is injected after the `load` event in `_partials/script.html` — keeping its 134 KB font off the LCP critical path — with a `<noscript>` fallback in `head.html`. Bump versions and hashes together; recompute with:
+  `curl -sSL <css-url> | openssl dgst -sha384 -binary | openssl base64 -A` (prefix `sha384-`). `mise run test:sri` enforces both.
 - Don't commit `public/`, `resources/_gen/`, or `.playwright-mcp/` (all gitignored). Leave changes uncommitted unless asked.
 
 ## Verifying visually

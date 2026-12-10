@@ -66,17 +66,28 @@ echo "output looks sane"
 '''
 
 [tasks."test:sri"]
-description = "Check the Bootstrap CDN integrity hash matches the file jsDelivr serves"
+description = "Check the CDN integrity hashes match the files jsDelivr serves"
 run = '''
 #!/usr/bin/env bash
 set -euo pipefail
+check() {
+  local label="$1" url="$2" declared="$3" tmp computed
+  [ -n "$url" ] && [ -n "$declared" ] || { echo "missing $label URL or integrity hash"; exit 1; }
+  tmp="$(mktemp)"
+  curl -fsSL -o "$tmp" "$url" || { rm -f "$tmp"; echo "could not fetch $url (this check needs network access)"; exit 1; }
+  computed="sha384-$(openssl dgst -sha384 -binary "$tmp" | openssl base64 -A)"
+  rm -f "$tmp"
+  [ "$declared" = "$computed" ] || { echo "SRI mismatch for $url"; echo "  declared $declared"; echo "  computed $computed"; exit 1; }
+  echo "SRI matches $url"
+}
+
 line="$(grep -o 'href="https://cdn.jsdelivr.net/npm/bootstrap@[^"]*"[^>]*integrity="[^"]*"' layouts/_partials/head.html || true)"
 [ -n "$line" ] || { echo "no Bootstrap <link> with integrity in layouts/_partials/head.html"; exit 1; }
-url="$(printf '%s' "$line" | sed -E 's/.*href="([^"]+)".*/\1/')"
-declared="$(printf '%s' "$line" | sed -E 's/.*integrity="([^"]+)".*/\1/')"
-tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT
-curl -fsSL -o "$tmp" "$url" || { echo "could not fetch $url (this check needs network access)"; exit 1; }
-computed="sha384-$(openssl dgst -sha384 -binary "$tmp" | openssl base64 -A)"
-[ "$declared" = "$computed" ] || { echo "SRI mismatch for $url"; echo "  declared $declared"; echo "  computed $computed"; exit 1; }
-echo "SRI matches $url"
+check "Bootstrap CSS" \
+  "$(printf '%s' "$line" | sed -E 's/.*href="([^"]+)".*/\1/')" \
+  "$(printf '%s' "$line" | sed -E 's/.*integrity="([^"]+)".*/\1/')"
+
+icons_url="$(sed -nE 's/^[[:space:]]*iconsCss[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' config.toml | head -1)"
+icons_sri="$(sed -nE 's/^[[:space:]]*iconsCssSri[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' config.toml | head -1)"
+check "Bootstrap Icons CSS" "$icons_url" "$icons_sri"
 '''

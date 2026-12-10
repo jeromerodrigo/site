@@ -1,0 +1,12 @@
+{{ $js := resources.Get "js/lightbox.js" | minify }}
+<script defer src="{{ $js.RelPermalink }}"></script>
+<script>
+window.addEventListener("load", function () {
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "{{ .Site.Params.iconsCss }}";
+    link.integrity = "{{ .Site.Params.iconsCssSri }}";
+    link.crossOrigin = "anonymous";
+    document.head.appendChild(link);
+});
+</script>

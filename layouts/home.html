@@ -43,7 +43,7 @@
             <h5 class="mt-2 mb-4 text-muted">{{ hugo.Data.about.jumboSubtitle | markdownify }}</h5>
             
             <a class="btn btn-primary" href="{{ .Site.Params.linkedinUrl }}" target="_blank" rel="noreferrer">
-                Get in touch »
+                Get in touch <i class="bi bi-chevron-right" aria-hidden="true"></i>
             </a>
         </div>
     </div>
@@ -126,15 +126,19 @@
                     {{ $url := print "/images/" $filename }}
                     {{ $image :=  resources.Get $url }}
                     {{ $image_sm := $image.Resize "400x webp q75 lanczos" }}
-                    <img 
-                        src="{{ $image_sm.RelPermalink }}" 
-                        class="card-img-top" 
-                        alt="Project image"
-                        width="{{ $image_sm.Width }}"
-                        height="{{ $image_sm.Height }}"
-                        loading="lazy"
-                        decoding="async"
-                    >
+                    {{ $image_full := $image.Resize (printf "%dx webp q80 lanczos" (int (math.Min $image.Width 1000))) }}
+                    {{ $name := index .name }}
+                    <a class="card-media" href="{{ $image_full.RelPermalink }}" data-lightbox aria-label="Enlarge image of {{ $name }}">
+                        <img 
+                            src="{{ $image_sm.RelPermalink }}" 
+                            class="card-img-top" 
+                            alt="Screenshot of {{ $name }}"
+                            width="{{ $image_sm.Width }}"
+                            height="{{ $image_sm.Height }}"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                    </a>
                 {{ end }}
 
                 {{ $video := index .vid }}
@@ -165,13 +169,19 @@
 
                     {{ $link := index .link }}
                     {{ if ne $link "" }}
-                    <a href="{{ $link }}" rel="noreferrer" target="_blank" class="btn btn-primary">See more »</a>
+                    <a href="{{ $link }}" rel="noreferrer" target="_blank" class="btn btn-primary">See more <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
                     {{ end }}
                 </div>
             </div>
         </div>
         {{ end }}
     </div>
+    <dialog id="project-lightbox" class="lightbox" aria-label="Enlarged project image">
+        <form method="dialog">
+            <button class="lightbox-close" aria-label="Close">&times;</button>
+        </form>
+        <img alt="">
+    </dialog>
 </section>
 
 {{ partialCached "gap.html" . }}
@@ -226,7 +236,7 @@
     {{ range hugo.Data.about.awards }}
 
     <div class="card mb-3">
-        <div class="row g-0">
+        <div class="row g-0 align-items-center">
             <div class="col-md-4">
             {{ $image := resources.Get .image }}
             {{ $image_md := $image.Resize "500x webp q75 lanczos" }}
