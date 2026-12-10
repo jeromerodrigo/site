@@ -1,7 +1,7 @@
 
-{{ $class := .Scratch.Get "class" }}
-{{ $alt := .Scratch.Get "alt" }}
-{{ $path := .Scratch.Get "path" }}
+{{ $class := .Store.Get "class" }}
+{{ $alt := .Store.Get "alt" }}
+{{ $path := .Store.Get "path" }}
 {{ $image := resources.Get $path }}
 {{ $webp_sm := $image.Resize "600x webp q75" }}
 {{ $webp_lg := $image.Resize "1000x webp q75" }}

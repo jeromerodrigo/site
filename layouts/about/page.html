@@ -5,9 +5,9 @@
 <section id="home-jumbotron" class="row align-items-center">
     <div class="col-sm-7">
         <div class="m-3">
-            <h3>{{ .Site.Data.about.jumboGreeting }}</h3>
-            <h1>{{ .Site.Data.about.jumboTitle }}</h1>
-            <h5 class="mt-2 mb-4 text-muted">{{ .Site.Data.about.jumboSubtitle | markdownify }}</h5>
+            <h3>{{ hugo.Data.about.jumboGreeting }}</h3>
+            <h1>{{ hugo.Data.about.jumboTitle }}</h1>
+            <h5 class="mt-2 mb-4 text-muted">{{ hugo.Data.about.jumboSubtitle | markdownify }}</h5>
             
             <a class="btn btn-primary" href="{{ .Site.Params.linkedinUrl }}" target="_blank" rel="noreferrer">
                 Get in touch »
@@ -15,9 +15,9 @@
         </div>
     </div>
     <div class="col p-3">
-        {{ .Scratch.Set "path" "/images/profile.jpg" }}
-        {{ .Scratch.Set "alt" "Picture of {{ .Site.Params.nameLower }}" }}
-        {{ .Scratch.Set "class" "profile-picture" }}
+        {{ .Store.Set "path" "/images/profile.jpg" }}
+        {{ .Store.Set "alt" "Picture of {{ .Site.Params.nameLower }}" }}
+        {{ .Store.Set "class" "profile-picture" }}
         {{ partial "picture.html" .}}
     </div>
 </section>
@@ -26,8 +26,8 @@
 
 <section id="home-description" class="row m-3 align-items-center">
     <div class="col-sm p-3 order-sm-last">
-        <h2 class="mb-3">{{ .Site.Data.about.descriptionHeading }}</h2>
-        {{ range .Site.Data.about.descriptions }}
+        <h2 class="mb-3">{{ hugo.Data.about.descriptionHeading }}</h2>
+        {{ range hugo.Data.about.descriptions }}
         <p>{{ . | markdownify }}</p>
         {{ end }}
     </div>
@@ -37,7 +37,7 @@
                 <h1>{{ sub now.Year 2014 }}+</h1>
                 <p>years of working experience</p>
             </div>
-            {{ range .Site.Data.about.companies }}
+            {{ range hugo.Data.about.companies }}
                 {{ $image := resources.Get .img }}
                 <div class="col p-3 company">
                     <img 
@@ -57,7 +57,7 @@
         <h2>🧰 My Toolbox</h2>
     </div>
     <div class="row text-center">
-        {{ range .Site.Data.about.tech }}
+        {{ range hugo.Data.about.tech }}
         <div class="mb-3 col-md">
             <h3>{{ index .categoryName }}</h3>
             {{ range index .items }}
@@ -75,7 +75,7 @@
         <h2>💼 My Work</h2>
     </div>
     <div class="row">
-        {{ range .Site.Data.about.projects }}
+        {{ range hugo.Data.about.projects }}
         <div class="col-12 col-sm-6 col-md-4">
             <div class="card mb-3">
                 {{ $filename := index .img }}
@@ -125,7 +125,7 @@
         <h2>🎓 Certifications</h2>
     </div>
     <div class="row mb-3">
-        {{ range .Site.Data.about.certifications }}
+        {{ range hugo.Data.about.certifications }}
         <div class="col-md-6">
             <div class="card mb-3">
                 <div class="row g-0">
@@ -165,7 +165,7 @@
         <h2>🏆 Awards</h2>
     </div>
 
-    {{ range .Site.Data.about.awards }}
+    {{ range hugo.Data.about.awards }}
 
     <div class="card mb-3">
         <div class="row g-0">
@@ -204,7 +204,7 @@
         <h2>🤝 Get in touch</h2>
     </div>
     <div class="text-center mb-3">
-        {{ range .Site.Data.about.socials }}
+        {{ range hugo.Data.about.socials }}
         <a href="{{ index .link }}" target="_blank" rel="noreferrer">
             {{ $logo := resources.Get .img }}
             {{ $logo_sm := $logo.Resize "50x webp q75 lanczos" }}

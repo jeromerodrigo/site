@@ -2,7 +2,7 @@
     <meta charset="utf-8">
     <meta 
         name="description"
-        content="{{ if .Params.summary }}{{ .Params.summary }}{{ else }}{{ .Site.Params.Description }}{{ end }}">
+        content="{{ if .RawSummary }}{{ .RawSummary }}{{ else }}{{ .Site.Params.Description }}{{ end }}">
     {{ $icon := "img/favicon.ico" | relURL }}
     <link rel="shortcut icon" href="{{ $icon }}"/>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -15,7 +15,7 @@
         {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
     {{ end -}}
 
-    <title>{{ .Title }}{{ if .Params.title }} {{ .Site.Params.titlePostfix }}{{ end }}</title>
+    <title>{{ .Title }}{{ if index .Params "title" }} {{ .Site.Params.titlePostfix }}{{ end }}</title>
 
     {{ template "_internal/opengraph.html" . }}
 </head>
