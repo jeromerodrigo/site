@@ -16,7 +16,7 @@
     </div>
     <div class="col p-3">
         {{ .Store.Set "path" "/images/profile.jpg" }}
-        {{ .Store.Set "alt" "Picture of {{ .Site.Params.nameLower }}" }}
+        {{ .Store.Set "alt" (printf "Picture of %s" .Site.Params.nameLower) }}
         {{ .Store.Set "class" "profile-picture" }}
         {{ partial "picture.html" .}}
     </div>
